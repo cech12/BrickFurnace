@@ -1,0 +1,9 @@
+{
+  "type": "brickfurnace:blasting",
+  "ingredient": "minecraft:sugar",
+  "result": {
+    "id": "minecraft:paper"
+  },
+  "experience": 0.3,
+  "cookingtime": 40
+}
