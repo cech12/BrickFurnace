@@ -161,6 +161,15 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
         return (int) (burnDuration * factor);
     }
 
+    /**
+     * Calculates the burn time of a fuel item for the furnaces that cook twice as fast (smoker and blast furnace).
+     * @param vanillaBurnDuration burn time in a vanilla smoker or blast furnace
+     * @return burn time in ticks
+     */
+    protected static int getHalvedBurnDuration(int vanillaBurnDuration) {
+        return calculateBurnDuration(vanillaBurnDuration, 0.5D * Services.CONFIG.getCookTimeFactor());
+    }
+
     private int getTotalCookTime(RecipeHolder<? extends AbstractCookingRecipe> rec) {
         if (rec == null) {
             return 200;
