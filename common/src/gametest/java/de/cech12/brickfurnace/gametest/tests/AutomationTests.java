@@ -3,7 +3,6 @@ package de.cech12.brickfurnace.gametest.tests;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Furnaces;
 import de.cech12.brickfurnace.gametest.ItemTransfer;
-import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -99,8 +98,6 @@ public final class AutomationTests {
     private interface Action {
         Object run(Block block);
     }
-
-    private static final Set<String> NEOFORGE = Set.of(Platforms.NEOFORGE);
 
     private static void assertLikeVanilla(GameTestHelper helper, Furnaces kind, String name, Action action) {
         Object vanilla = action.run(kind.vanillaBlock());
