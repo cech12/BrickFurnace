@@ -196,9 +196,9 @@ Every `runGameTestServer` run measures the coverage of the mod classes with JaCo
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 97.5% | 98.8% | 81.7% |
-| Forge | 94.1% | 95.4% | 81.8% |
-| NeoForge | 93.8% | 95.2% | 80.6% |
+| Fabric | 97.5% | 98.8% | 82.0% |
+| Forge | 94.1% | 95.3% | 82.0% |
+| NeoForge | 93.8% | 95.2% | 80.8% |
 
 Not measured: the client and integration classes (`client`, `compat`, `jei`, `rei`) and mixins. On Forge and NeoForge
 `CommonLoader.initPoiStates` is never called (only Fabric needs it). The rest are mainly implicit constructors, the
