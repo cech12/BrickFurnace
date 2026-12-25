@@ -4,8 +4,6 @@ import de.cech12.brickfurnace.blockentity.AbstractBrickFurnaceBlockEntity;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Config;
 import de.cech12.brickfurnace.gametest.Furnaces;
-import de.cech12.brickfurnace.gametest.KnownIssues;
-import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -16,6 +14,7 @@ import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.storage.TagValueInput;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Cooking with vanilla recipes: behaves exactly like the vanilla furnaces with the default config, and the config
@@ -198,8 +197,7 @@ public final class CookingTests {
         Config.with("COOK_TIME_FACTOR", 0, () -> {
             AbstractBrickFurnaceBlockEntity furnace = Furnaces.FURNACE.placeWithCoal(helper, POS, Furnaces.FURNACE.input());
             int ticks = Furnaces.ticksUntilResult(helper, furnace, 2000);
-            KnownIssues.check(helper, "KI-1: nothing is cooked with cook time factor 0", Platforms.ALL, () ->
-                    helper.assertTrue(ticks > 0, "nothing was cooked in 2000 ticks, but " + (64 - furnace.getItem(Furnaces.FUEL).getCount()) + " coal was burned"));
+            TestUtils.assertEquals(helper, ticks, 1, "ticks until the result with " + (64 - furnace.getItem(Furnaces.FUEL).getCount()) + " burned coal");
         });
         helper.succeed();
     }
@@ -210,8 +208,7 @@ public final class CookingTests {
         TestUtils.assertEquals(helper, Furnaces.ticksUntilResult(helper, furnace, 150), -1, "ticks until the result with the default config");
         Config.with("COOK_TIME_FACTOR", 0.5, () -> {
             int ticks = Furnaces.ticksUntilResult(helper, furnace, 2000);
-            KnownIssues.check(helper, "KI-2: furnaces never finish if the cook time is reduced while cooking", Platforms.ALL, () ->
-                    helper.assertTrue(ticks > 0, "the item was not finished in 2000 ticks after reducing the cook time factor"));
+            TestUtils.assertEquals(helper, ticks, 1, "ticks until the result after reducing the cook time factor");
         });
         helper.succeed();
     }
@@ -283,12 +280,12 @@ public final class CookingTests {
         helper.succeed();
     }
 
-    /** A typo in the blocked list must not crash the game. */
+    /** A typo in the blocked list must not crash the game, and the other recipes of the list are still blocked. */
     public static void invalidBlockedRecipe(GameTestHelper helper) {
-        KnownIssues.run(helper, "KI-3: an invalid id in the recipe blocked list crashes the game", Platforms.ALL, () ->
-                Config.with("RECIPE_BLOCKED_LIST", "Baked Potato", () ->
-                        TestUtils.noException(helper, "cooking with an invalid id in the blocked list", () ->
-                                Furnaces.ticksUntilResult(helper, Furnaces.FURNACE.placeWithCoal(helper, POS, Furnaces.FURNACE.input()), 10))));
+        Map.of("Baked Potato", 200, "Baked Potato,minecraft:stone", -1).forEach((blocked, expected) ->
+                Config.with("RECIPE_BLOCKED_LIST", blocked, () -> TestUtils.noException(helper, "cooking with an invalid id in the blocked list", () ->
+                        TestUtils.assertEquals(helper, Furnaces.ticksUntilResult(helper, Furnaces.FURNACE.placeWithCoal(helper, POS, Furnaces.FURNACE.input()), 300), expected, "ticks with the blocked list " + blocked))));
+        helper.succeed();
     }
 
 }

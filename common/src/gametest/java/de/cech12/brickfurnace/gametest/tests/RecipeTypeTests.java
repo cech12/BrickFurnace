@@ -8,8 +8,6 @@ import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Config;
 import de.cech12.brickfurnace.gametest.Furnaces;
-import de.cech12.brickfurnace.gametest.KnownIssues;
-import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -43,8 +41,6 @@ import java.util.function.Function;
  */
 public final class RecipeTypeTests {
 
-    private static final String KI_BLASTING = "KI-4: brickfurnace:blasting recipes are loaded as brickfurnace:smelting recipes";
-
     private RecipeTypeTests() {}
 
     public static void register(BrickFurnaceGameTests.TestCollector tests) {
@@ -65,10 +61,10 @@ public final class RecipeTypeTests {
         return furnace;
     }
 
-    /** The recipe works in this brick furnace with its own cooking time (the fast furnaces need half of it like in vanilla), but not in the vanilla and the other brick furnaces. */
+    /** The recipe works in this brick furnace with its own cooking time, but not in the vanilla and the other brick furnaces. */
     private static void assertRecipe(GameTestHelper helper, Furnaces kind, Item input, Item result) {
         AbstractFurnaceBlockEntity furnace = furnace(helper, kind.block(), input);
-        TestUtils.assertEquals(helper, Furnaces.ticksUntilResult(helper, furnace, 250), kind == Furnaces.FURNACE ? 40 : 20, "cooking ticks of " + input + " in " + kind);
+        TestUtils.assertEquals(helper, Furnaces.ticksUntilResult(helper, furnace, 250), 40, "cooking ticks of " + input + " in " + kind);
         helper.assertTrue(furnace.getItem(Furnaces.RESULT).is(result), "result of " + input + " in " + kind + " is " + furnace.getItem(Furnaces.RESULT));
         for (Furnaces other : Furnaces.values()) {
             TestUtils.assertEquals(helper, Furnaces.ticksUntilResult(helper, furnace(helper, other.vanillaBlock(), input), 250), -1, "ticks in vanilla " + other);
@@ -92,7 +88,8 @@ public final class RecipeTypeTests {
 
     public static void blasting(GameTestHelper helper) {
         helper.assertTrue(helper.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Constants.id("gametest/blasting"))).isPresent(), "test setup broken: recipe is missing");
-        KnownIssues.run(helper, KI_BLASTING, Platforms.ALL, () -> assertRecipe(helper, Furnaces.BLAST_FURNACE, Items.SUGAR, Items.PAPER));
+        assertRecipe(helper, Furnaces.BLAST_FURNACE, Items.SUGAR, Items.PAPER);
+        helper.succeed();
     }
 
     /** The special recipe has priority over a vanilla recipe with the same input (cactus: green dye). */
@@ -162,15 +159,15 @@ public final class RecipeTypeTests {
         TestUtils.assertEquals(helper, id, Constants.id(name), "id of the serializer");
         TestUtils.assertEquals(helper, BuiltInRegistries.RECIPE_TYPE.getKey(recipe.getType()), Constants.id(name), "id of the recipe type");
         var ops = RegistryOps.create(JsonOps.INSTANCE, registries);
-        var json = Recipe.DIRECT_CODEC.encodeStart(ops, recipe).getOrThrow();
-        Recipe<?> fromJson = Recipe.DIRECT_CODEC.parse(ops, json).getOrThrow();
+        var json = Recipe.CODEC.encodeStart(ops, recipe).getOrThrow();
+        Recipe<?> fromJson = Recipe.CODEC.parse(ops, json).getOrThrow();
         RegistryFriendlyByteBuf buffer = new RegistryFriendlyByteBuf(Unpooled.buffer(), registries);
         Recipe.STREAM_CODEC.encode(buffer, recipe);
         Recipe<?> fromNetwork = Recipe.STREAM_CODEC.decode(buffer);
         for (Recipe<?> copy : List.of(fromJson, fromNetwork)) {
             TestUtils.assertEquals(helper, copy.getClass(), recipe.getClass(), "class of the loaded recipe");
             TestUtils.assertEquals(helper, copy.getType(), recipe.getType(), "type of the loaded recipe");
-            TestUtils.assertEquals(helper, Recipe.DIRECT_CODEC.encodeStart(ops, copy).getOrThrow(), json, "json of the loaded recipe");
+            TestUtils.assertEquals(helper, Recipe.CODEC.encodeStart(ops, copy).getOrThrow(), json, "json of the loaded recipe");
         }
     }
 
@@ -186,8 +183,8 @@ public final class RecipeTypeTests {
 
     public static void blastingSerializer(GameTestHelper helper) {
         BrickBlastingRecipe recipe = BrickBlastingRecipe.convert(first(helper, BlastingRecipe.class));
-        KnownIssues.run(helper, KI_BLASTING, Platforms.ALL, () ->
-                TestUtils.noException(helper, "saving and loading a blasting recipe", () -> assertRoundTrip(helper, recipe, Constants.BLASTING_NAME)));
+        TestUtils.noException(helper, "saving and loading a blasting recipe", () -> assertRoundTrip(helper, recipe, Constants.BLASTING_NAME));
+        helper.succeed();
     }
 
 }

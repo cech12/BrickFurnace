@@ -21,9 +21,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class BrickBlastingRecipe extends AbstractCookingRecipe {
 
-    public static final MapCodec<BrickSmeltingRecipe> MAP_CODEC = cookingMapCodec(BrickSmeltingRecipe::new, 100);
-    public static final StreamCodec<RegistryFriendlyByteBuf, BrickSmeltingRecipe> STREAM_CODEC = cookingStreamCodec(BrickSmeltingRecipe::new);
-    public static final RecipeSerializer<BrickSmeltingRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
+    public static final MapCodec<BrickBlastingRecipe> MAP_CODEC = cookingMapCodec(BrickBlastingRecipe::new, 100);
+    public static final StreamCodec<RegistryFriendlyByteBuf, BrickBlastingRecipe> STREAM_CODEC = cookingStreamCodec(BrickBlastingRecipe::new);
+    public static final RecipeSerializer<BrickBlastingRecipe> SERIALIZER = new RecipeSerializer<>(MAP_CODEC, STREAM_CODEC);
 
     public BrickBlastingRecipe(Recipe.CommonInfo commonInfo, AbstractCookingRecipe.CookingBookInfo bookInfo, Ingredient ingredient, ItemStackTemplate result, float experience, int cookingTime) {
         super(commonInfo, bookInfo, ingredient, result, experience, cookingTime);
