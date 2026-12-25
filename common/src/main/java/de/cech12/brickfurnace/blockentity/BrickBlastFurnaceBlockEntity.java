@@ -1,7 +1,6 @@
 package de.cech12.brickfurnace.blockentity;
 
 import de.cech12.brickfurnace.Constants;
-import de.cech12.brickfurnace.platform.Services;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +26,7 @@ public class BrickBlastFurnaceBlockEntity extends AbstractBrickFurnaceBlockEntit
 
     @Override
     protected int getBurnDuration(@NotNull FuelValues fuelValues, @NotNull ItemStack stack) {
-        return calculateBurnDuration(super.getBurnDuration(fuelValues, stack), 0.5D * Services.CONFIG.getCookTimeFactor());
+        return getHalvedBurnDuration(super.getBurnDuration(fuelValues, stack));
     }
 
     @Override
