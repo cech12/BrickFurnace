@@ -12,7 +12,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 
 public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlockEntity {
 
@@ -107,26 +109,19 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
     }
 
     /**
-     * Calculates the burn time of a fuel item, so that it cooks the same number of items with every cook time factor.
-     * @param vanillaBurnDuration burn time in a vanilla furnace
-     * @param factor cook time relative to a vanilla furnace
-     * @return burn time in ticks
+     * The burn time is adapted, so that a fuel item cooks the same number of items with every cook time factor.
      */
-    protected static int calculateBurnDuration(int vanillaBurnDuration, double factor) {
-        double burnDuration = vanillaBurnDuration * Services.CONFIG.getBurnTimeFactor();
+    @Override
+    protected int getBurnDuration(@NotNull FuelValues fuelValues, @NotNull ItemStack stack) {
+        double factor = Services.CONFIG.getCookTimeFactor();
+        if (this.vanillaRecipeType != RecipeType.SMELTING) { //smoker and blast furnace are twice as fast
+            factor *= 0.5D;
+        }
+        double burnDuration = super.getBurnDuration(fuelValues, stack) * Services.CONFIG.getBurnTimeFactor();
         if (factor * 200 < 1) { //every item needs at least one tick
             return (int) Math.ceil(burnDuration / 200);
         }
         return (int) (burnDuration * factor);
-    }
-
-    /**
-     * Calculates the burn time of a fuel item for the furnaces that cook twice as fast (smoker and blast furnace).
-     * @param vanillaBurnDuration burn time in a vanilla smoker or blast furnace
-     * @return burn time in ticks
-     */
-    protected static int getHalvedBurnDuration(int vanillaBurnDuration) {
-        return calculateBurnDuration(vanillaBurnDuration, 0.5D * Services.CONFIG.getCookTimeFactor());
     }
 
     private int getTotalCookTime(RecipeHolder<? extends AbstractCookingRecipe> rec) {
