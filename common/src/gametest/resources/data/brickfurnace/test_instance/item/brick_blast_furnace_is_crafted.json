@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickfurnace:item/brick_blast_furnace_is_crafted",
+  "environment": "brickfurnace:default",
+  "structure": "brickfurnace:platform",
+  "max_ticks": 100
+}
