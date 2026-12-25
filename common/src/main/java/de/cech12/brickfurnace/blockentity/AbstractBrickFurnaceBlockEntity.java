@@ -74,7 +74,7 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
                         if (isLit) {
                             ++entity.cookingTimer;
-                            if (entity.cookingTimer == entity.cookingTotalTime) {
+                            if (entity.cookingTimer >= entity.cookingTotalTime) { //the total time can be reduced while cooking
                                 entity.cookingTimer = 0;
                                 entity.cookingTotalTime = entity.getTotalCookTime(recipe); //changed because of configurable cooking time factor
                                 entity.burn(entity.items, ingredient, burnResult);
@@ -104,6 +104,20 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
         if (changed) {
             setChanged(level, pos, state);
         }
+    }
+
+    /**
+     * Calculates the burn time of a fuel item, so that it cooks the same number of items with every cook time factor.
+     * @param vanillaBurnDuration burn time in a vanilla furnace
+     * @param factor cook time relative to a vanilla furnace
+     * @return burn time in ticks
+     */
+    protected static int calculateBurnDuration(int vanillaBurnDuration, double factor) {
+        double burnDuration = vanillaBurnDuration * Services.CONFIG.getBurnTimeFactor();
+        if (factor * 200 < 1) { //every item needs at least one tick
+            return (int) Math.ceil(burnDuration / 200);
+        }
+        return (int) (burnDuration * factor);
     }
 
     private int getTotalCookTime(RecipeHolder<? extends AbstractCookingRecipe> rec) {

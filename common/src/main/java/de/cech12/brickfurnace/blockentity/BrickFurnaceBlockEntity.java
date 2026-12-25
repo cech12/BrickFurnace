@@ -27,7 +27,7 @@ public class BrickFurnaceBlockEntity extends AbstractBrickFurnaceBlockEntity {
 
     @Override
     protected int getBurnDuration(@NotNull FuelValues fuelValues, @NotNull ItemStack stack) {
-        return (int) (super.getBurnDuration(fuelValues, stack) * Services.CONFIG.getBurnTimeFactor() * Services.CONFIG.getCookTimeFactor());
+        return calculateBurnDuration(super.getBurnDuration(fuelValues, stack), Services.CONFIG.getCookTimeFactor());
     }
 
     @Override
