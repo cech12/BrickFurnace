@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickfurnace:config/default_values_while_not_loaded",
+  "environment": "brickfurnace:default",
+  "structure": "brickfurnace:platform",
+  "max_ticks": 100
+}
