@@ -1,0 +1,9 @@
+{
+  "type": "brickfurnace:smelting",
+  "ingredient": "minecraft:cactus",
+  "result": {
+    "id": "minecraft:slime_ball"
+  },
+  "experience": 0.3,
+  "cookingtime": 40
+}
