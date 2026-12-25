@@ -52,7 +52,7 @@ public class BrickBlastingRecipe extends AbstractCookingRecipe {
     @Override
     @NotNull
     public RecipeSerializer<? extends AbstractCookingRecipe> getSerializer() {
-        return RecipeSerializer.BLASTING_RECIPE;
+        return SERIALIZER;
     }
 
 }

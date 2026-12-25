@@ -130,7 +130,7 @@ public final class ItemTests {
     public static void craftingRemainderOfThePlatform(GameTestHelper helper) {
         ItemStack lava = new ItemStack(Items.LAVA_BUCKET);
         helper.assertTrue(Services.PLATFORM.hasCraftingRemainingItem(lava), "lava buckets have no remainder");
-        helper.assertTrue(Services.PLATFORM.getCraftingRemainingItem(lava).create().is(Items.BUCKET), "remainder of the lava bucket is no bucket");
+        helper.assertTrue(Services.PLATFORM.getCraftingRemainingItem(lava).is(Items.BUCKET), "remainder of the lava bucket is no bucket");
         helper.assertFalse(Services.PLATFORM.hasCraftingRemainingItem(new ItemStack(Items.COAL)), "coal has a remainder");
         helper.succeed();
     }

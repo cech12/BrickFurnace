@@ -88,7 +88,7 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
             if (entity.isBurning() && valid) {
                 entity.dataAccess.set(COOK_TIME, entity.dataAccess.get(COOK_TIME) + 1); //changed because of private variable
-                if (entity.dataAccess.get(COOK_TIME) == entity.dataAccess.get(COOK_TIME_TOTAL)) { //changed because of private variable
+                if (entity.dataAccess.get(COOK_TIME) >= entity.dataAccess.get(COOK_TIME_TOTAL)) { //changed because of private variable, the total time can be reduced while cooking
                     entity.dataAccess.set(COOK_TIME, 0); //changed because of private variable
                     entity.dataAccess.set(COOK_TIME_TOTAL, entity.getTotalCookTime(entity.getRecipe())); //changed because of private variable
                     entity.smeltItem(irecipe);
@@ -145,6 +145,20 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
             itemstack.shrink(1);
         }
+    }
+
+    /**
+     * Calculates the burn time of a fuel item, so that it cooks the same number of items with every cook time factor.
+     * @param vanillaBurnDuration burn time in a vanilla furnace
+     * @param factor cook time relative to a vanilla furnace
+     * @return burn time in ticks
+     */
+    protected static int calculateBurnDuration(int vanillaBurnDuration, double factor) {
+        double burnDuration = vanillaBurnDuration * Services.CONFIG.getBurnTimeFactor();
+        if (factor * 200 < 1) { //every item needs at least one tick
+            return (int) Math.ceil(burnDuration / 200);
+        }
+        return (int) (burnDuration * factor);
     }
 
     private int getTotalCookTime(RecipeHolder<? extends AbstractCookingRecipe> rec) {

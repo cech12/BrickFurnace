@@ -16,7 +16,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.world.poi.ExtendPoiTypesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.transfer.item.VanillaContainerWrapper;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 
 @SuppressWarnings("unused")
 @Mod(Constants.MOD_ID)
@@ -46,9 +46,9 @@ public class BrickFurnaceMod {
 
     @SubscribeEvent
     public static void registerCapabilities(RegisterCapabilitiesEvent event) {
-        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_FURNACE_BLOCK_ENTITY_TYPE.get(), (blockEntity, side) -> VanillaContainerWrapper.of(blockEntity));
-        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_BLAST_FURNACE_BLOCK_ENTITY_TYPE.get(), (blockEntity, side) -> VanillaContainerWrapper.of(blockEntity));
-        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_SMOKER_BLOCK_ENTITY_TYPE.get(), (blockEntity, side) -> VanillaContainerWrapper.of(blockEntity));
+        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_FURNACE_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_BLAST_FURNACE_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
+        event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_SMOKER_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
     }
 
     @SubscribeEvent
