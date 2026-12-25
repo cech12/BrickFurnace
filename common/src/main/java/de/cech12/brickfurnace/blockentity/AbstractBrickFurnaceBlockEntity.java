@@ -87,7 +87,7 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
                         if (isLit) {
                             ++entity.cookingTimer;
-                            if (entity.cookingTimer == entity.cookingTotalTime) {
+                            if (entity.cookingTimer >= entity.cookingTotalTime) { //the total time can be reduced while cooking
                                 entity.cookingTimer = 0;
                                 entity.cookingTotalTime = getTotalCookTime(recipe, entity);
                                 entity.burn(entity.items, ingredient, burnResult);

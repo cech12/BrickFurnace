@@ -3,7 +3,6 @@ package de.cech12.brickfurnace.gametest.tests;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Furnaces;
 import de.cech12.brickfurnace.gametest.ItemTransfer;
-import de.cech12.brickfurnace.gametest.KnownIssues;
 import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import net.minecraft.core.BlockPos;
@@ -112,41 +111,39 @@ public final class AutomationTests {
     /** Input only from above, fuel only from the sides, results never. */
     public static void pipesInsertLikeVanilla(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(POS);
-        KnownIssues.run(helper, "KI-7: pipes ignore the sides of the furnaces", NEOFORGE, () -> {
-            for (Furnaces kind : Furnaces.values()) {
-                for (Direction side : Direction.values()) {
-                    for (Item item : List.of(kind.input().getItem(), Items.COAL, Items.BUCKET, Items.DIRT)) {
-                        assertLikeVanilla(helper, kind, "content after inserting " + item + " from " + side, block -> {
-                            AbstractFurnaceBlockEntity furnace = Furnaces.place(helper, POS, block);
-                            int inserted = ItemTransfer.INSTANCE.insert(helper.getLevel(), pos, side, new ItemStack(item, item == Items.BUCKET ? 1 : 10));
-                            return inserted + " " + content(furnace);
-                        });
-                    }
+        for (Furnaces kind : Furnaces.values()) {
+            for (Direction side : Direction.values()) {
+                for (Item item : List.of(kind.input().getItem(), Items.COAL, Items.BUCKET, Items.DIRT)) {
+                    assertLikeVanilla(helper, kind, "content after inserting " + item + " from " + side, block -> {
+                        AbstractFurnaceBlockEntity furnace = Furnaces.place(helper, POS, block);
+                        int inserted = ItemTransfer.INSTANCE.insert(helper.getLevel(), pos, side, new ItemStack(item, item == Items.BUCKET ? 1 : 10));
+                        return inserted + " " + content(furnace);
+                    });
                 }
             }
-        });
+        }
+        helper.succeed();
     }
 
     /** Pipes below get the result and empty buckets, but not the input. */
     public static void pipesExtractLikeVanilla(GameTestHelper helper) {
         BlockPos pos = helper.absolutePos(POS);
-        KnownIssues.run(helper, "KI-7: pipes ignore the sides of the furnaces", NEOFORGE, () -> {
-            for (Furnaces kind : Furnaces.values()) {
-                for (Direction side : Direction.values()) {
-                    for (Item fuel : List.of(Items.COAL, Items.BUCKET)) {
-                        assertLikeVanilla(helper, kind, "extracted items with " + fuel + " as fuel from " + side, block -> {
-                            Furnaces.fill(Furnaces.place(helper, POS, block), kind.input(), new ItemStack(fuel), new ItemStack(Items.DIRT));
-                            List<String> extracted = new ArrayList<>();
-                            ItemStack stack;
-                            while (!(stack = ItemTransfer.INSTANCE.extractOne(helper.getLevel(), pos, side)).isEmpty()) {
-                                extracted.add(stack.toString());
-                            }
-                            return extracted;
-                        });
-                    }
+        for (Furnaces kind : Furnaces.values()) {
+            for (Direction side : Direction.values()) {
+                for (Item fuel : List.of(Items.COAL, Items.BUCKET)) {
+                    assertLikeVanilla(helper, kind, "extracted items with " + fuel + " as fuel from " + side, block -> {
+                        Furnaces.fill(Furnaces.place(helper, POS, block), kind.input(), new ItemStack(fuel), new ItemStack(Items.DIRT));
+                        List<String> extracted = new ArrayList<>();
+                        ItemStack stack;
+                        while (!(stack = ItemTransfer.INSTANCE.extractOne(helper.getLevel(), pos, side)).isEmpty()) {
+                            extracted.add(stack.toString());
+                        }
+                        return extracted;
+                    });
                 }
             }
-        });
+        }
+        helper.succeed();
     }
 
 }

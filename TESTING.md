@@ -134,16 +134,16 @@ are affected by a known issue (see below).
 | Same behavior when the items are changed while cooking, incl. the wet sponge | `cooking/changed_input_equals_vanilla` |
 | Each furnace only uses the recipes of its kind | `cooking/only_uses_recipes_of_its_kind` |
 | The progress is saved and available for The One Probe | `cooking/progress_is_saved`, `cooking/progress_for_other_mods` |
-| Cook time factor | `cooking/cook_time_factor`, `cooking/cook_time_factor_zero` (KI-1), `cooking/cook_time_factor_reduced_while_cooking` (KI-2) |
+| Cook time factor | `cooking/cook_time_factor`, `cooking/cook_time_factor_zero`, `cooking/cook_time_factor_reduced_while_cooking` |
 | Burn time factor | `cooking/burn_time_factor`, `cooking/burn_time_factor_zero` |
-| Vanilla recipes can be disabled completely or one by one | `cooking/vanilla_recipes_can_be_disabled`, `cooking/recipes_can_be_blocked`, `cooking/invalid_blocked_recipe` (KI-3) |
+| Vanilla recipes can be disabled completely or one by one | `cooking/vanilla_recipes_can_be_disabled`, `cooking/recipes_can_be_blocked`, `cooking/invalid_blocked_recipe` |
 
 ### Recipe types for data packs
 
 | Feature | Test(s) |
 |---|---|
 | `brickfurnace:smelting` and `brickfurnace:smoking` | `recipe_type/smelting`, `recipe_type/smoking`, `recipe_type/serializers` |
-| `brickfurnace:blasting` | `recipe_type/blasting` (KI-4), `recipe_type/blasting_serializer` (KI-4) |
+| `brickfurnace:blasting` | `recipe_type/blasting`, `recipe_type/blasting_serializer` |
 | They have priority over vanilla recipes and work without them | `recipe_type/data_pack_recipes_replace_vanilla_recipes`, `recipe_type/works_without_vanilla_recipes` |
 | The cook time factor only applies to vanilla recipes | `recipe_type/cook_time_factor_is_not_applied` |
 | Vanilla recipes are converted for JEI and REI | `recipe_type/vanilla_recipes_are_converted` |
@@ -156,11 +156,11 @@ are affected by a known issue (see below).
 | The front faces the player | `block/faces_the_player` |
 | Right click opens the vanilla menu and counts the statistic | `block/opens_the_menu` |
 | Experience and unlocked recipes when taking the result | `block/result_gives_experience_and_unlocks_the_recipe` |
-| Drops: the block only with a pickaxe, content and experience always | `block/drops_itself_with_a_pickaxe`, `block/drops_content_and_experience`, `block/drop_can_be_destroyed_by_explosions` (KI-6) |
-| Renamed furnaces | `block/named_furnace`, `block/named_furnace_drops_with_name` (KI-5) |
+| Drops: the block only with a pickaxe, content and experience always | `block/drops_itself_with_a_pickaxe`, `block/drops_content_and_experience`, `block/drop_can_be_destroyed_by_explosions` |
+| Renamed furnaces | `block/named_furnace`, `block/named_furnace_drops_with_name` |
 | Comparator signal | `block/comparator_signal` |
 | Hoppers: input from above, fuel from the sides, result and empty buckets out of the bottom | `automation/hoppers_run_the_furnace`, `automation/hoppers_run_the_blast_furnace`, `automation/hoppers_run_the_smoker`, `automation/hopper_only_extracts_result_and_bucket` |
-| Pipes of other mods | `automation/pipes_can_run_the_furnace`, `automation/pipes_insert_like_vanilla` (KI-7), `automation/pipes_extract_like_vanilla` (KI-7) |
+| Pipes of other mods | `automation/pipes_can_run_the_furnace`, `automation/pipes_insert_like_vanilla`, `automation/pipes_extract_like_vanilla` |
 | Brick blast furnace and brick smoker are workplaces of villagers | `villager/blast_furnace_is_an_armorer_workplace`, `villager/smoker_is_a_butcher_workplace`, `villager/furnace_is_no_workplace`, `villager/becomes_armorer`, `villager/becomes_butcher` |
 
 ### Items, config and resources
@@ -187,17 +187,7 @@ same correction, so there the tests check the range of the config definition, no
 
 ## Known issues
 
-These bugs were found by the tests and are not fixed yet. Their tests are marked with `KnownIssues`.
-
-| Id | Loader | Bug | Cause |
-|---|---|---|---|
-| KI-1 | all | With cook time factor 0 (the documented minimum) nothing is ever cooked, but fuel is burned | `tick` compares `cookingTimer == cookingTotalTime` after increasing the timer, vanilla uses `>=` |
-| KI-2 | all | If the cook time is reduced while an item is cooking, the item may never be finished and the furnace burns all fuel | Same cause as KI-1 |
-| KI-3 | all | An invalid id in the recipe blocked list (e.g. with a space or an upper case letter) crashes the game as soon as a furnace looks for a recipe | `IConfigHelper#isRecipeAllowed` uses `Identifier.parse`, which throws an exception |
-| KI-4 | all | Data pack recipes of the type `brickfurnace:blasting` work in the brick furnace instead of the brick blast furnace | `BrickBlastingRecipe.SERIALIZER` uses the codecs of `BrickSmeltingRecipe` |
-| KI-5 | all | Renamed furnaces lose their name when they are broken | The loot tables use the old keys `functions`/`function`, which Minecraft 26.3 ignores (vanilla: `modifier`/`type`, `copy_components`) |
-| KI-6 | all | The items always survive explosions | Same files: old key `conditions` (vanilla: `condition`/`type`) |
-| KI-7 | NeoForge | Pipes of other mods can extract the input and the fuel, and insert from every side into every slot | `BrickFurnaceMod#registerCapabilities` uses `VanillaContainerWrapper`, NeoForge uses `WorldlyContainerWrapper` for the vanilla furnaces |
+None. Bugs that are found by a test and not fixed yet are listed here, and their tests are marked with `KnownIssues`.
 
 ## Code coverage
 
@@ -206,9 +196,9 @@ Every `runGameTestServer` run measures the coverage of the mod classes with JaCo
 
 | Loader | Lines | Instructions | Branches |
 |---|---|---|---|
-| Fabric | 97.5% | 98.2% | 84.8% |
-| Forge | 94.2% | 94.7% | 84.8% |
-| NeoForge | 93.9% | 94.5% | 83.2% |
+| Fabric | 97.9% | 98.8% | 86.3% |
+| Forge | 94.4% | 95.2% | 86.1% |
+| NeoForge | 94.2% | 95.0% | 84.5% |
 
 Not measured: the client and integration classes (`client`, `compat`, `jei`, `rei`) and mixins. On Forge and NeoForge
 `CommonLoader.initPoiStates` is never called (only Fabric needs it). The rest are mainly implicit constructors, the

@@ -8,8 +8,6 @@ import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Config;
 import de.cech12.brickfurnace.gametest.Furnaces;
-import de.cech12.brickfurnace.gametest.KnownIssues;
-import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -42,8 +40,6 @@ import java.util.function.Function;
  * used here are in data/brickfurnace/recipe/gametest of the gametest resources.
  */
 public final class RecipeTypeTests {
-
-    private static final String KI_BLASTING = "KI-4: brickfurnace:blasting recipes are loaded as brickfurnace:smelting recipes";
 
     private RecipeTypeTests() {}
 
@@ -92,7 +88,8 @@ public final class RecipeTypeTests {
 
     public static void blasting(GameTestHelper helper) {
         helper.assertTrue(helper.getLevel().recipeAccess().byKey(ResourceKey.create(Registries.RECIPE, Constants.id("gametest/blasting"))).isPresent(), "test setup broken: recipe is missing");
-        KnownIssues.run(helper, KI_BLASTING, Platforms.ALL, () -> assertRecipe(helper, Furnaces.BLAST_FURNACE, Items.SUGAR, Items.PAPER));
+        assertRecipe(helper, Furnaces.BLAST_FURNACE, Items.SUGAR, Items.PAPER);
+        helper.succeed();
     }
 
     /** The special recipe has priority over a vanilla recipe with the same input (cactus: green dye). */
@@ -186,8 +183,8 @@ public final class RecipeTypeTests {
 
     public static void blastingSerializer(GameTestHelper helper) {
         BrickBlastingRecipe recipe = BrickBlastingRecipe.convert(first(helper, BlastingRecipe.class));
-        KnownIssues.run(helper, KI_BLASTING, Platforms.ALL, () ->
-                TestUtils.noException(helper, "saving and loading a blasting recipe", () -> assertRoundTrip(helper, recipe, Constants.BLASTING_NAME)));
+        TestUtils.noException(helper, "saving and loading a blasting recipe", () -> assertRoundTrip(helper, recipe, Constants.BLASTING_NAME));
+        helper.succeed();
     }
 
 }
