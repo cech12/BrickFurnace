@@ -8,6 +8,8 @@ import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Config;
 import de.cech12.brickfurnace.gametest.Furnaces;
+import de.cech12.brickfurnace.gametest.GameTestPlatform;
+import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.RegistryAccess;
@@ -54,6 +56,7 @@ public final class RecipeTypeTests {
         tests.add("recipe_type/vanilla_recipes_are_converted", RecipeTypeTests::vanillaRecipesAreConverted);
         tests.add("recipe_type/serializers", RecipeTypeTests::serializers);
         tests.add("recipe_type/blasting_serializer", RecipeTypeTests::blastingSerializer);
+        tests.add("recipe_type/recipes_are_sent_to_clients", RecipeTypeTests::recipesAreSentToClients);
     }
 
     private static AbstractFurnaceBlockEntity furnace(GameTestHelper helper, Block block, Item input) {
@@ -185,6 +188,21 @@ public final class RecipeTypeTests {
     public static void blastingSerializer(GameTestHelper helper) {
         BrickBlastingRecipe recipe = BrickBlastingRecipe.convert(first(helper, BlastingRecipe.class), helper.getLevel().registryAccess());
         TestUtils.noException(helper, "saving and loading a blasting recipe", () -> assertRoundTrip(helper, recipe, Constants.BLASTING_NAME));
+        helper.succeed();
+    }
+
+    /** JEI showed no recipes on dedicated servers, because the clients did not get them. */
+    public static void recipesAreSentToClients(GameTestHelper helper) {
+        if (Platforms.FORGE.equals(Platforms.current())) {
+            helper.succeed(); // no JEI integration
+            return;
+        }
+        var server = helper.getLevel().getServer();
+        for (RecipeType<?> type : List.<RecipeType<?>>of(Constants.BLASTING_RECIPE_TYPE.get(), Constants.SMELTING_RECIPE_TYPE.get(), Constants.SMOKING_RECIPE_TYPE.get(), RecipeType.BLASTING, RecipeType.SMELTING, RecipeType.SMOKING)) {
+            var recipe = helper.getLevel().recipeAccess().getRecipes().stream().filter(holder -> holder.value().getType() == type).findFirst();
+            helper.assertTrue(recipe.isPresent(), "test setup broken: no recipe of the type " + type);
+            helper.assertTrue(GameTestPlatform.INSTANCE.isSentToClients(server, recipe.get().value()), "the recipe " + recipe.get().id() + " is not sent to the clients");
+        }
         helper.succeed();
     }
 
