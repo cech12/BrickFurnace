@@ -11,7 +11,7 @@ public class BrickSmeltingCategory extends AbstractCookingCategory<BrickSmelting
 
     public BrickSmeltingCategory(IGuiHelper guiHelper) {
         super(guiHelper, new IRecipeHolderType.JeiRecipeHolderType<>(Constants.id(Constants.SMELTING_NAME)),
-                Constants.BRICK_FURNACE_BLOCK.get(), "gui.jei.category.smelting", (int) (200 * Services.CONFIG.getCookTimeFactor()));
+                Constants.BRICK_FURNACE_BLOCK.get(), "gui.jei.category.smelting", (int) (200 * Services.CONFIG.getCookTimeFactor()), 82, 54);
     }
 
 }
