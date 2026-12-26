@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickfurnace:cooking/furnace_cooks_in_the_world",
+  "environment": "brickfurnace:default",
+  "structure": "brickfurnace:platform",
+  "max_ticks": 260
+}

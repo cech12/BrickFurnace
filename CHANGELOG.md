@@ -3,6 +3,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) and this project adheres to [this versioning scheme](https://gist.github.com/cech12/69319028e88c50349a6b044000a6607b).
 
+## [Unreleased]
+### Fixed
+- with cook time factor 0 nothing was ever cooked; if the cook time was reduced while an item was cooking, it was never finished, but all fuel was burned #70
+- an invalid id in the recipe blocked list crashed the game, now it is ignored #71
+- data pack recipes of the type `brickfurnace:blasting` worked in the brick furnace instead of the brick blast furnace #72
+- pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
+
 ## [26.2-5.2.1.0] - 2026-09-06
 ### Added
 - re-added The One Probe support
