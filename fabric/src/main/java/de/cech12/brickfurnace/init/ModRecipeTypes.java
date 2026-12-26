@@ -4,11 +4,15 @@ import de.cech12.brickfurnace.Constants;
 import de.cech12.brickfurnace.crafting.BrickBlastingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmeltingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
+import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.item.crafting.SmokingRecipe;
 
 public class ModRecipeTypes {
 
@@ -26,7 +30,15 @@ public class ModRecipeTypes {
         Constants.SMOKING_RECIPE_TYPE = () -> (RecipeType<BrickSmokingRecipe>) SMOKING_RECIPE_TYPE;
     }
 
-    public static void init() {}
+    public static void init() {
+        //the clients need the recipes for JEI, Minecraft itself does not send them
+        RecipeSynchronization.synchronizeRecipeSerializer(BrickBlastingRecipe.SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(BrickSmeltingRecipe.SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(BrickSmokingRecipe.SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(BlastingRecipe.SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(SmeltingRecipe.SERIALIZER);
+        RecipeSynchronization.synchronizeRecipeSerializer(SmokingRecipe.SERIALIZER);
+    }
 
     private static <T extends AbstractCookingRecipe> RecipeType<T> registerRecipe(String name) {
         return Registry.register(BuiltInRegistries.RECIPE_TYPE, Constants.id(name), new RecipeType<>() {});

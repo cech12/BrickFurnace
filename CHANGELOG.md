@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 - updated to Minecraft 26.4 and 26.4.1 (Fabric 0.169.4+26.4, NeoForge 26.4.0.34-beta, Forge 67.0.8)
 - Architectury API 23.0.1 or newer is required if it is installed (needed by REI) (NeoForge)
 
+## [26.3-5.3.1.1] - 2026-12-27
+### Changed
+- Architectury API 22.0.4 or newer is required if it is installed (needed by REI), older versions crash with NeoForge 26.3 (NeoForge)
+
 ### Fixed
 - with cook time factor 0 or if the cook time was reduced while an item was cooking, it was never finished, but all fuel was burned #70
 - an invalid id in the recipe blocked list crashed the game, now it is ignored #71
@@ -15,6 +19,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 - renamed furnaces lost their name when they were broken and the items always survived explosions #73
 - pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
 - JEI and REI showed twice the cooking time for the recipes of the brick smoker and the brick blast furnace since Minecraft 26.3 (Fabric/Quilt, NeoForge)
+- JEI showed no recipes of the brick furnaces on dedicated servers (Fabric/Quilt, NeoForge)
 
 ## [26.3-5.3.1.0] - 2026-10-22
 ### Added
