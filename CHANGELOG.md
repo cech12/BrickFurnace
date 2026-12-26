@@ -5,7 +5,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Fixed
-- with cook time factor 0 or if the cook time was reduced while an item was cooking, it was never finished, but all fuel was burned #70
+- with cook time factor 0 nothing was ever cooked; if the cook time was reduced while an item was cooking, it was never finished, but all fuel was burned #70
 - an invalid id in the recipe blocked list crashed the game, now it is ignored #71
 - recipes of the type `brickfurnace:blasting` were saved and sent to clients as vanilla blasting recipes #72
 - pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
