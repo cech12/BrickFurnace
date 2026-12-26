@@ -15,7 +15,9 @@ import net.minecraft.world.level.block.AbstractFurnaceBlock;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.FuelValues;
 import net.minecraft.world.level.block.state.BlockState;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
@@ -88,7 +90,7 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
             if (entity.isBurning() && valid) {
                 entity.dataAccess.set(COOK_TIME, entity.dataAccess.get(COOK_TIME) + 1); //changed because of private variable
-                if (entity.dataAccess.get(COOK_TIME) == entity.dataAccess.get(COOK_TIME_TOTAL)) { //changed because of private variable
+                if (entity.dataAccess.get(COOK_TIME) >= entity.dataAccess.get(COOK_TIME_TOTAL)) { //changed because of private variable, the total time can be reduced while cooking
                     entity.dataAccess.set(COOK_TIME, 0); //changed because of private variable
                     entity.dataAccess.set(COOK_TIME_TOTAL, entity.getTotalCookTime(entity.getRecipe())); //changed because of private variable
                     entity.smeltItem(irecipe);
@@ -145,6 +147,22 @@ public abstract class AbstractBrickFurnaceBlockEntity extends AbstractFurnaceBlo
 
             itemstack.shrink(1);
         }
+    }
+
+    /**
+     * The burn time is adapted, so that a fuel item cooks the same number of items with every cook time factor.
+     */
+    @Override
+    protected int getBurnDuration(@NotNull FuelValues fuelValues, @NotNull ItemStack stack) {
+        double factor = Services.CONFIG.getCookTimeFactor();
+        if (this.vanillaRecipeType != RecipeType.SMELTING) { //smoker and blast furnace are twice as fast
+            factor *= 0.5D;
+        }
+        double burnDuration = super.getBurnDuration(fuelValues, stack) * Services.CONFIG.getBurnTimeFactor();
+        if (factor * 200 < 1) { //every item needs at least one tick
+            return (int) Math.ceil(burnDuration / 200);
+        }
+        return (int) (burnDuration * factor);
     }
 
     private int getTotalCookTime(RecipeHolder<? extends AbstractCookingRecipe> rec) {
