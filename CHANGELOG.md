@@ -5,7 +5,14 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 
 ## [Unreleased]
 ### Changed
-- Architectury API 22.1.7 or newer is required if it is installed (needed by REI), older versions crash with NeoForge 26.3 (NeoForge)
+- Architectury API 22.0.4 or newer is required if it is installed (needed by REI), older versions crash with NeoForge 26.3 (NeoForge)
+
+### Fixed
+- with cook time factor 0 or if the cook time was reduced while an item was cooking, it was never finished, but all fuel was burned #70
+- an invalid id in the recipe blocked list crashed the game, now it is ignored #71
+- data pack recipes of the type `brickfurnace:blasting` worked in the brick furnace instead of the brick blast furnace #72
+- renamed furnaces lost their name when they were broken and the items always survived explosions #73
+- pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
 
 ## [26.3-5.3.1.0] - 2026-10-22
 ### Added

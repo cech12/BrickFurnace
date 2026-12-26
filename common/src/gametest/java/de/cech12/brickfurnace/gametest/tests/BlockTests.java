@@ -4,8 +4,6 @@ import de.cech12.brickfurnace.Constants;
 import de.cech12.brickfurnace.blockentity.AbstractBrickFurnaceBlockEntity;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Furnaces;
-import de.cech12.brickfurnace.gametest.KnownIssues;
-import de.cech12.brickfurnace.gametest.Platforms;
 import de.cech12.brickfurnace.gametest.TestUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -204,8 +202,7 @@ public final class BlockTests {
         for (Furnaces kind : Furnaces.values()) {
             AbstractFurnaceBlockEntity furnace = placeNamed(helper, kind);
             ItemStack drop = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), helper.absolutePos(POS), furnace).getFirst();
-            KnownIssues.check(helper, "KI-5: renamed furnaces lose their name when they are broken", Platforms.ALL, () ->
-                    TestUtils.assertEquals(helper, drop.get(DataComponents.CUSTOM_NAME), Component.literal("Test"), "name of the dropped " + kind));
+            TestUtils.assertEquals(helper, drop.get(DataComponents.CUSTOM_NAME), Component.literal("Test"), "name of the dropped " + kind);
         }
         helper.succeed();
     }
@@ -222,8 +219,7 @@ public final class BlockTests {
     public static void dropCanBeDestroyedByExplosions(GameTestHelper helper) {
         for (Furnaces kind : Furnaces.values()) {
             TestUtils.assertEquals(helper, explosionDrops(helper, kind.vanillaBlock()), 0, "test setup broken: drops of an exploded vanilla furnace");
-            KnownIssues.check(helper, "KI-6: furnaces always survive explosions as item", Platforms.ALL, () ->
-                    TestUtils.assertEquals(helper, explosionDrops(helper, kind.block()), 0, "drops of an exploded " + kind));
+            TestUtils.assertEquals(helper, explosionDrops(helper, kind.block()), 0, "drops of an exploded " + kind);
         }
         helper.succeed();
     }
