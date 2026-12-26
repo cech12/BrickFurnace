@@ -9,6 +9,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 - an invalid id in the recipe blocked list crashed the game, now it is ignored #71
 - data pack recipes of the type `brickfurnace:blasting` worked in the brick furnace instead of the brick blast furnace #72
 - pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
+- JEI showed no recipes of the brick furnaces on dedicated servers (Fabric/Quilt, NeoForge)
 
 ## [26.2-5.2.1.0] - 2026-09-06
 ### Added

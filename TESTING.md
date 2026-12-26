@@ -147,6 +147,7 @@ are affected by a known issue (see below).
 | They have priority over vanilla recipes and work without them | `recipe_type/data_pack_recipes_replace_vanilla_recipes`, `recipe_type/works_without_vanilla_recipes` |
 | The cook time factor only applies to vanilla recipes | `recipe_type/cook_time_factor_is_not_applied` |
 | Vanilla recipes are converted for JEI and REI | `recipe_type/vanilla_recipes_are_converted` |
+| Recipes are sent to the clients for JEI, also by dedicated servers (Fabric, NeoForge) | `recipe_type/recipes_are_sent_to_clients` |
 
 ### Blocks
 
