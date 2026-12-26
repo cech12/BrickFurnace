@@ -13,6 +13,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/) a
 - data pack recipes of the type `brickfurnace:blasting` worked in the brick furnace instead of the brick blast furnace #72
 - renamed furnaces lost their name when they were broken and the items always survived explosions #73
 - pipes of other mods ignored the sides of the furnaces, now they work like with vanilla furnaces: input from above, fuel from the sides, results only from below (NeoForge) #74
+- JEI and REI showed twice the cooking time for the recipes of the brick smoker and the brick blast furnace since Minecraft 26.3 (Fabric/Quilt, NeoForge)
 
 ## [26.3-5.3.1.0] - 2026-10-22
 ### Added
