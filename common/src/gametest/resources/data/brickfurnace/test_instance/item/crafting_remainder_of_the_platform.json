@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "function": "brickfurnace:item/crafting_remainder_of_the_platform",
+  "environment": "brickfurnace:default",
+  "structure": "brickfurnace:platform",
+  "max_ticks": 100
+}
