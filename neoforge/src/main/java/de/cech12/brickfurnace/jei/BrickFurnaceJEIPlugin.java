@@ -1,6 +1,7 @@
 package de.cech12.brickfurnace.jei;
 
 import de.cech12.brickfurnace.Constants;
+import de.cech12.brickfurnace.client.ClientRecipes;
 import de.cech12.brickfurnace.crafting.BrickBlastingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmeltingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
@@ -13,12 +14,10 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.stream.Collectors;
@@ -50,27 +49,24 @@ public class BrickFurnaceJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(@NotNull IRecipeRegistration registration) {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server != null) {
-            RecipeMap recipeMap = server.getRecipeManager().recipeMap();
-            registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMELTING_RECIPE_TYPE.get()).stream().toList());
-            registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMOKING_RECIPE_TYPE.get()).stream().toList());
-            registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(Constants.BLASTING_RECIPE_TYPE.get()).stream().toList());
+        RecipeMap recipeMap = ClientRecipes.get();
+        registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMELTING_RECIPE_TYPE.get()).stream().toList());
+        registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMOKING_RECIPE_TYPE.get()).stream().toList());
+        registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(Constants.BLASTING_RECIPE_TYPE.get()).stream().toList());
 
-            if (Services.CONFIG.areVanillaRecipesEnabled()) {
-                registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMELTING).stream()
-                        .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
-                        .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmeltingRecipe.convert(recipe.value())))
-                        .collect(Collectors.toList()));
-                registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMOKING).stream()
-                        .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
-                        .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmokingRecipe.convert(recipe.value())))
-                        .collect(Collectors.toList()));
-                registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.BLASTING).stream()
-                        .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
-                        .map(recipe -> new RecipeHolder<>(recipe.id(), BrickBlastingRecipe.convert(recipe.value())))
-                        .collect(Collectors.toList()));
-            }
+        if (Services.CONFIG.areVanillaRecipesEnabled()) {
+            registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMELTING).stream()
+                    .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
+                    .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmeltingRecipe.convert(recipe.value())))
+                    .collect(Collectors.toList()));
+            registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMOKING).stream()
+                    .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
+                    .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmokingRecipe.convert(recipe.value())))
+                    .collect(Collectors.toList()));
+            registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.BLASTING).stream()
+                    .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
+                    .map(recipe -> new RecipeHolder<>(recipe.id(), BrickBlastingRecipe.convert(recipe.value())))
+                    .collect(Collectors.toList()));
         }
     }
 

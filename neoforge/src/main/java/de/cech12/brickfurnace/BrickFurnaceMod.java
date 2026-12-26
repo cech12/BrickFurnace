@@ -7,6 +7,7 @@ import de.cech12.brickfurnace.init.ModItems;
 import de.cech12.brickfurnace.init.ModRecipeTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
@@ -16,6 +17,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.world.poi.ExtendPoiTypesEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.neoforge.event.OnDatapackSyncEvent;
 import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
 
 @SuppressWarnings("unused")
@@ -49,6 +51,19 @@ public class BrickFurnaceMod {
         event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_FURNACE_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_BLAST_FURNACE_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
         event.registerBlockEntity(Capabilities.Item.BLOCK, Constants.BRICK_SMOKER_BLOCK_ENTITY_TYPE.get(), WorldlyContainerWrapper::new);
+    }
+
+    @SubscribeEvent
+    public static void sendRecipes(OnDatapackSyncEvent event) {
+        //the clients need the recipes for JEI, Minecraft itself does not send them
+        event.sendRecipes(
+                Constants.BLASTING_RECIPE_TYPE.get(),
+                Constants.SMELTING_RECIPE_TYPE.get(),
+                Constants.SMOKING_RECIPE_TYPE.get(),
+                RecipeType.BLASTING,
+                RecipeType.SMELTING,
+                RecipeType.SMOKING
+        );
     }
 
     @SubscribeEvent

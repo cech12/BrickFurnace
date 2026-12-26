@@ -1,6 +1,5 @@
 package de.cech12.brickfurnace.jei;
 
-import de.cech12.brickfurnace.BrickFurnaceMod;
 import de.cech12.brickfurnace.Constants;
 import de.cech12.brickfurnace.crafting.BrickBlastingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmeltingRecipe;
@@ -13,11 +12,12 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeMap;
 import net.minecraft.world.item.crafting.RecipeType;
 import org.jetbrains.annotations.NotNull;
 
@@ -50,23 +50,24 @@ public class BrickFurnaceJEIPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(@NotNull IRecipeRegistration registration) {
-        MinecraftServer server = BrickFurnaceMod.getServer();
-        if (server != null) {
-            RecipeMap recipeMap = server.getRecipeManager().recipes;
-            registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMELTING_RECIPE_TYPE.get()).stream().toList());
-            registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(Constants.SMOKING_RECIPE_TYPE.get()).stream().toList());
-            registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(Constants.BLASTING_RECIPE_TYPE.get()).stream().toList());
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level != null) {
+            //the recipes that were sent by the server, there is no server instance when playing on a dedicated server
+            SynchronizedRecipes recipes = level.recipeAccess().getSynchronizedRecipes();
+            registration.addRecipes(smeltingRecipeType.getRecipeType(), recipes.getAllOfType(Constants.SMELTING_RECIPE_TYPE.get()).stream().toList());
+            registration.addRecipes(smokingRecipeType.getRecipeType(), recipes.getAllOfType(Constants.SMOKING_RECIPE_TYPE.get()).stream().toList());
+            registration.addRecipes(blastingRecipeType.getRecipeType(), recipes.getAllOfType(Constants.BLASTING_RECIPE_TYPE.get()).stream().toList());
 
             if (Services.CONFIG.areVanillaRecipesEnabled()) {
-                registration.addRecipes(smeltingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMELTING).stream()
+                registration.addRecipes(smeltingRecipeType.getRecipeType(), recipes.getAllOfType(RecipeType.SMELTING).stream()
                         .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
                         .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmeltingRecipe.convert(recipe.value())))
                         .collect(Collectors.toList()));
-                registration.addRecipes(smokingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.SMOKING).stream()
+                registration.addRecipes(smokingRecipeType.getRecipeType(), recipes.getAllOfType(RecipeType.SMOKING).stream()
                         .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
                         .map(recipe -> new RecipeHolder<>(recipe.id(), BrickSmokingRecipe.convert(recipe.value())))
                         .collect(Collectors.toList()));
-                registration.addRecipes(blastingRecipeType.getRecipeType(), recipeMap.byType(RecipeType.BLASTING).stream()
+                registration.addRecipes(blastingRecipeType.getRecipeType(), recipes.getAllOfType(RecipeType.BLASTING).stream()
                         .filter(recipe -> Services.CONFIG.isRecipeAllowed(recipe.id().identifier()))
                         .map(recipe -> new RecipeHolder<>(recipe.id(), BrickBlastingRecipe.convert(recipe.value())))
                         .collect(Collectors.toList()));
