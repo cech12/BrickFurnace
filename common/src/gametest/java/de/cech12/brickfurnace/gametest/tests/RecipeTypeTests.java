@@ -2,9 +2,11 @@ package de.cech12.brickfurnace.gametest.tests;
 
 import com.mojang.serialization.JsonOps;
 import de.cech12.brickfurnace.Constants;
+import de.cech12.brickfurnace.blockentity.AbstractBrickFurnaceBlockEntity;
 import de.cech12.brickfurnace.crafting.BrickBlastingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmeltingRecipe;
 import de.cech12.brickfurnace.crafting.BrickSmokingRecipe;
+import de.cech12.brickfurnace.crafting.ShownCookingTime;
 import de.cech12.brickfurnace.gametest.BrickFurnaceGameTests;
 import de.cech12.brickfurnace.gametest.Config;
 import de.cech12.brickfurnace.gametest.Furnaces;
@@ -51,6 +53,7 @@ public final class RecipeTypeTests {
         tests.add("recipe_type/works_without_vanilla_recipes", RecipeTypeTests::worksWithoutVanillaRecipes);
         tests.add("recipe_type/cook_time_factor_is_not_applied", RecipeTypeTests::cookTimeFactorIsNotApplied);
         tests.add("recipe_type/vanilla_recipes_are_converted", RecipeTypeTests::vanillaRecipesAreConverted);
+        tests.add("recipe_type/shown_time_is_the_real_time", RecipeTypeTests::shownTimeIsTheRealTime);
         tests.add("recipe_type/serializers", RecipeTypeTests::serializers);
         tests.add("recipe_type/blasting_serializer", RecipeTypeTests::blastingSerializer);
     }
@@ -137,6 +140,9 @@ public final class RecipeTypeTests {
             TestUtils.assertEquals(helper, converted.recipeBookCategory(), recipe.recipeBookCategory(), "recipe book category of " + result);
             TestUtils.assertEquals(helper, ((FurnaceRecipeDisplay) converted.display().getFirst()).craftingStation(),
                     new SlotDisplay.ItemSlotDisplay(kind.block().asItem()), "shown crafting station of " + result);
+            int shownTime = (int) (recipe.cookingTime() * factor) / (kind == Furnaces.FURNACE ? 1 : 2);
+            TestUtils.assertEquals(helper, ((FurnaceRecipeDisplay) converted.display().getFirst()).duration(), shownTime, "cooking time shown by JEI for " + result);
+            TestUtils.assertEquals(helper, ShownCookingTime.get(recipe), shownTime, "cooking time shown by REI for " + result);
         }
     }
 
@@ -148,6 +154,23 @@ public final class RecipeTypeTests {
                 assertConverted(helper, BlastingRecipe.class, RecipeType.BLASTING, Furnaces.BLAST_FURNACE, Constants.BLASTING_RECIPE_TYPE.get(), BrickBlastingRecipe::convert, factor);
                 assertConverted(helper, SmokingRecipe.class, RecipeType.SMOKING, Furnaces.SMOKER, Constants.SMOKING_RECIPE_TYPE.get(), BrickSmokingRecipe::convert, factor);
             });
+        }
+        helper.succeed();
+    }
+
+    /** Recipe viewers show the time that the brick furnaces really need, for vanilla recipes and for special recipes. */
+    public static void shownTimeIsTheRealTime(GameTestHelper helper) {
+        for (Furnaces kind : Furnaces.values()) {
+            for (Item input : List.of(kind.input().getItem(), kind == Furnaces.BLAST_FURNACE ? Items.SUGAR : Items.WHEAT)) {
+                for (double factor : new double[]{1, 0.5}) {
+                    Config.with("COOK_TIME_FACTOR", factor, () -> {
+                        AbstractFurnaceBlockEntity furnace = furnace(helper, kind.block(), input);
+                        AbstractCookingRecipe recipe = ((AbstractBrickFurnaceBlockEntity) furnace).getRecipe().value();
+                        TestUtils.assertEquals(helper, ShownCookingTime.get(recipe), Furnaces.ticksUntilResult(helper, furnace, 250),
+                                "shown cooking time of " + input + " in " + kind + " with factor " + factor);
+                    });
+                }
+            }
         }
         helper.succeed();
     }

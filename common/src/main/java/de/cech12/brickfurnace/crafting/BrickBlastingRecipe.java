@@ -17,7 +17,10 @@ import net.minecraft.world.item.crafting.RecipeBookCategory;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
 
 public class BrickBlastingRecipe extends AbstractCookingRecipe {
 
@@ -32,6 +35,13 @@ public class BrickBlastingRecipe extends AbstractCookingRecipe {
     public static BrickBlastingRecipe convert(@NotNull BlastingRecipe recipe) {
         ItemStack resultStack = recipe.assemble(new SingleRecipeInput(new ItemStack(recipe.input().items().findFirst().get())));
         return new BrickBlastingRecipe(new CommonInfo(recipe.showNotification()), new CookingBookInfo(recipe.category(), recipe.group()), recipe.input(), ItemStackTemplate.fromNonEmptyStack(resultStack), recipe.experience(), (int) (recipe.cookingTime() * Services.CONFIG.getCookTimeFactor()));
+    }
+
+    /** Used by recipe viewers. */
+    @Override
+    @NotNull
+    public List<RecipeDisplay> display() {
+        return ShownCookingTime.apply(this, super.display());
     }
 
     @Override
