@@ -11,7 +11,7 @@ public class BrickSmokingCategory extends AbstractCookingCategory<BrickSmokingRe
 
     public BrickSmokingCategory(IGuiHelper guiHelper) {
         super(guiHelper, new IRecipeHolderType.JeiRecipeHolderType<>(Constants.id(Constants.SMOKING_NAME)),
-                Constants.BRICK_SMOKER_BLOCK.get(), "gui.jei.category.smoking", (int) (100 * Services.CONFIG.getCookTimeFactor()));
+                Constants.BRICK_SMOKER_BLOCK.get(), "gui.jei.category.smoking", (int) (100 * Services.CONFIG.getCookTimeFactor()), 82, 54);
     }
 
 }

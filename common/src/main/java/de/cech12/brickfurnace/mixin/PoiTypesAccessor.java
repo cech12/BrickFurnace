@@ -1,7 +1,6 @@
 package de.cech12.brickfurnace.mixin;
 
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,13 +20,13 @@ public interface PoiTypesAccessor {
 
     @Mutable
     @Accessor("ARMORER")
-    static void setArmorer(ResourceKey<PoiType> armorer) {
+    static void setArmorer(Holder<PoiType> armorer) {
         throw new AssertionError();
     }
 
     @Mutable
     @Accessor("BUTCHER")
-    static void setButcher(ResourceKey<PoiType> butcher) {
+    static void setButcher(Holder<PoiType> butcher) {
         throw new AssertionError();
     }
 
