@@ -161,7 +161,7 @@ public final class BlockTests {
                 boolean pickaxe = tool == Items.WOODEN_PICKAXE || tool == Items.NETHERITE_PICKAXE;
                 TestUtils.assertEquals(helper, player.hasCorrectToolForDrops(state), pickaxe, tool + " is the correct tool for " + kind);
             }
-            List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(POS), furnace);
+            List<ItemStack> drops = Block.getDrops(state, helper.getLevel(), helper.absolutePos(POS), furnace, null, ItemStack.EMPTY);
             helper.assertTrue(drops.size() == 1 && ItemStack.matches(drops.getFirst(), new ItemStack(kind.block())), kind + " drops " + drops);
         }
         helper.succeed();
@@ -201,7 +201,7 @@ public final class BlockTests {
     public static void namedFurnaceDropsWithName(GameTestHelper helper) {
         for (Furnaces kind : Furnaces.values()) {
             AbstractFurnaceBlockEntity furnace = placeNamed(helper, kind);
-            ItemStack drop = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), helper.absolutePos(POS), furnace).getFirst();
+            ItemStack drop = Block.getDrops(helper.getBlockState(POS), helper.getLevel(), helper.absolutePos(POS), furnace, null, ItemStack.EMPTY).getFirst();
             TestUtils.assertEquals(helper, drop.get(DataComponents.CUSTOM_NAME), Component.literal("Test"), "name of the dropped " + kind);
         }
         helper.succeed();

@@ -11,6 +11,7 @@ import net.minecraft.tags.PoiTypeTags;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.npc.villager.VillagerProfession;
@@ -27,8 +28,8 @@ public final class VillagerTests {
     private VillagerTests() {}
 
     public static void register(BrickFurnaceGameTests.TestCollector tests) {
-        tests.add("villager/blast_furnace_is_an_armorer_workplace", helper -> isWorkplace(helper, Furnaces.BLAST_FURNACE, PoiTypes.ARMORER));
-        tests.add("villager/smoker_is_a_butcher_workplace", helper -> isWorkplace(helper, Furnaces.SMOKER, PoiTypes.BUTCHER));
+        tests.add("villager/blast_furnace_is_an_armorer_workplace", helper -> isWorkplace(helper, Furnaces.BLAST_FURNACE, PoiTypeIds.ARMORER));
+        tests.add("villager/smoker_is_a_butcher_workplace", helper -> isWorkplace(helper, Furnaces.SMOKER, PoiTypeIds.BUTCHER));
         tests.add("villager/furnace_is_no_workplace", VillagerTests::furnaceIsNoWorkplace);
         tests.add("villager/becomes_armorer", helper -> getsProfession(helper, Furnaces.BLAST_FURNACE, VillagerProfession.ARMORER));
         tests.add("villager/becomes_butcher", helper -> getsProfession(helper, Furnaces.SMOKER, VillagerProfession.BUTCHER));

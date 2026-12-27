@@ -11,7 +11,7 @@ public class BrickBlastingCategory extends AbstractCookingCategory<BrickBlasting
 
     public BrickBlastingCategory(IGuiHelper guiHelper) {
         super(guiHelper, new IRecipeHolderType.JeiRecipeHolderType<>(Constants.id(Constants.BLASTING_NAME)),
-                Constants.BRICK_BLAST_FURNACE_BLOCK.get(), "gui.jei.category.blasting", (int) (100 * Services.CONFIG.getCookTimeFactor()));
+                Constants.BRICK_BLAST_FURNACE_BLOCK.get(), "gui.jei.category.blasting", (int) (100 * Services.CONFIG.getCookTimeFactor()), 82, 54);
     }
 
 }

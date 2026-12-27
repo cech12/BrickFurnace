@@ -5,7 +5,7 @@ import de.cech12.brickfurnace.init.ModBlockEntityTypes;
 import de.cech12.brickfurnace.init.ModBlocks;
 import de.cech12.brickfurnace.init.ModItems;
 import de.cech12.brickfurnace.init.ModRecipeTypes;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.neoforged.bus.api.IEventBus;
@@ -42,8 +42,8 @@ public class BrickFurnaceMod {
 
     @SubscribeEvent
     public static void register(ExtendPoiTypesEvent event) {
-        event.addBlockToPoi(PoiTypes.ARMORER, Constants.BRICK_BLAST_FURNACE_BLOCK.get());
-        event.addBlockToPoi(PoiTypes.BUTCHER, Constants.BRICK_SMOKER_BLOCK.get());
+        event.addBlockToPoi(PoiTypeIds.ARMORER, Constants.BRICK_BLAST_FURNACE_BLOCK.get());
+        event.addBlockToPoi(PoiTypeIds.BUTCHER, Constants.BRICK_SMOKER_BLOCK.get());
     }
 
     @SubscribeEvent

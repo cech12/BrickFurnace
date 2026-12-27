@@ -7,7 +7,7 @@ import de.cech12.brickfurnace.platform.Services;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
-import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+import net.minecraft.world.entity.ai.village.poi.PoiTypeIds;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -32,8 +32,8 @@ public class CommonLoader {
      * Initialize method that should be called by every loader mod when the mod blocks are registered.
      */
     public static void initPoiStates(Function<ResourceKey<PoiType>, Optional<Holder.Reference<PoiType>>> poiTypeGetter) {
-        replacePoiStates(poiTypeGetter, PoiTypes.ARMORER, Constants.BRICK_BLAST_FURNACE_BLOCK.get());
-        replacePoiStates(poiTypeGetter, PoiTypes.BUTCHER, Constants.BRICK_SMOKER_BLOCK.get());
+        replacePoiStates(poiTypeGetter, PoiTypeIds.ARMORER, Constants.BRICK_BLAST_FURNACE_BLOCK.get());
+        replacePoiStates(poiTypeGetter, PoiTypeIds.BUTCHER, Constants.BRICK_SMOKER_BLOCK.get());
     }
 
 
